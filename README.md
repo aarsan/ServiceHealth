@@ -76,6 +76,29 @@ Rules:
 
 `Show-Alerts.ps1` and `Cleanup.ps1` honor the same list, so verification and teardown also fan out across every subscription.
 
+### Alert on ALL services and ALL regions (the simplest setup)
+
+If you don't want to hand-pick services or regions, just leave **both arrays empty**.
+The rules will then fire for **every** Azure service in **every** region — the
+broadest possible coverage:
+
+```json
+"services": [],
+"regions": []
+```
+
+You can also mix and match: leave `services` empty (all services) but filter
+`regions` to just the ones you run in, or vice versa. The same "empty = all" rule
+applies to each independently:
+
+```json
+"services": [],                               // all services
+"regions": [ { "name": "East US", "enabled": true } ]   // only East US
+```
+
+> Tip: an entry with `"enabled": false` counts as *not selected*. If **no** entry
+> in an array is enabled, that array is treated as empty (= match all).
+
 ### Service-name validation (avoids the "deprecated services" warning)
 
 Service names in `config.json` must match Microsoft's **current** Service Health catalog exactly, or the portal flags the rule with *"includes deprecated services."* The setup script pulls the live catalog from `Microsoft.ResourceHealth/metadata/supportedServices` and automatically **drops or warns** on any invalid name. Notable gotchas:
