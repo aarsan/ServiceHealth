@@ -1,0 +1,13 @@
+# Local Azure / PowerShell state
+.azure/
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local config overrides (commit config.json as the template; ignore personal copies)
+config.local.json
+*.local.json

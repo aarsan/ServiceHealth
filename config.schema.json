@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Service Health Alerts configuration",
+  "type": "object",
+  "required": ["resourceGroupName", "location", "notification", "subscriptions"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "tenantId": {
+      "type": "string",
+      "description": "Optional Azure AD tenant ID. Empty = use the current Az login's tenant."
+    },
+    "resourceGroupName": {
+      "type": "string",
+      "description": "Resource group (created per subscription) that holds the action group + alert rules."
+    },
+    "location": {
+      "type": "string",
+      "description": "Resource group location. Alert rules themselves are always Global."
+    },
+    "notification": {
+      "type": "object",
+      "required": ["email", "actionGroupName", "actionGroupShortName"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "actionGroupName": { "type": "string" },
+        "actionGroupShortName": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "Shown in SMS/email subject. Max 12 characters."
+        }
+      },
+      "additionalProperties": false
+    },
+    "alertRuleNames": {
+      "type": "object",
+      "properties": {
+        "incidents": { "type": "string" },
+        "maintenance": { "type": "string" },
+        "advisories": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "subscriptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "enabled"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}$" },
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "services": {
+      "type": "array",
+      "description": "Service Health service-name filter. If no item is enabled, rules match ALL services.",
+      "items": {
+        "type": "object",
+        "required": ["name", "enabled"],
+        "properties": {
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "regions": {
+      "type": "array",
+      "description": "Region display-name filter. If no item is enabled, rules match ALL regions.",
+      "items": {
+        "type": "object",
+        "required": ["name", "enabled"],
+        "properties": {
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^_comment": { "type": "string" }
+  },
+  "additionalProperties": false
+}

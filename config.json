@@ -1,0 +1,33 @@
+{
+  "$schema": "./config.schema.json",
+
+  "_comment_tenant": "Optional. Leave empty to use whatever tenant your current Az login is in. Set it only if your subscriptions live in a specific tenant.",
+  "tenantId": "",
+
+  "resourceGroupName": "rg-servicehealth",
+  "location": "eastus",
+
+  "notification": {
+    "email": "service-health-alerts@example.com",
+    "actionGroupName": "ag-servicehealth",
+    "actionGroupShortName": "svchealth"
+  },
+
+  "alertRuleNames": {
+    "incidents": "sh-alert-incidents",
+    "maintenance": "sh-alert-maintenance",
+    "advisories": "sh-alert-advisories"
+  },
+
+  "_comment_subscriptions": "Replace the example IDs with your own. Set enabled=false to skip a subscription without deleting the entry.",
+  "subscriptions": [
+    { "id": "00000000-0000-0000-0000-000000000000", "name": "Production", "enabled": true },
+    { "id": "11111111-1111-1111-1111-111111111111", "name": "Non-Production", "enabled": false }
+  ],
+
+  "_comment_services": "Empty array = match ALL services. Add { name, enabled } entries to filter. Names must match Microsoft's Service Health catalog exactly (validated at runtime).",
+  "services": [],
+
+  "_comment_regions": "Empty array = match ALL regions. Add { name, enabled } entries to filter. Use Service Health display names.",
+  "regions": []
+}
